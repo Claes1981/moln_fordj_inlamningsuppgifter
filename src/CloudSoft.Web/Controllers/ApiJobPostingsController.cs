@@ -10,7 +10,7 @@ namespace CloudSoft.Web.Controllers;
 /// Runs alongside the MVC controllers and uses the same service layer.
 /// </summary>
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/JobPostings")]
 [Produces("application/json")]
 public class ApiJobPostingsController : ControllerBase
 {
