@@ -2,7 +2,7 @@
 
 **Course:** "Molnapplikationer fördjupning"  
 **Student:** Claes Fransson 
-**Date:** 2026-06-07  
+**Date:** 2026-12-26  
 **Repository:** `https://github.com/Claes1981/moln_fordj_inlamningsuppgifter`
 
 ---
@@ -137,7 +137,7 @@ This separation prevents accidental data leakage, makes the API contract stable 
 
 **ApiKeyMiddleware** (`src/CloudSoft.Web/Middleware/ApiKeyMiddleware.cs`):
 
-- Validates the `X-API-Key` header against configured keys (`ApiKey:Keys` in app settings).
+- Validates the `X-API-Key` header against the configured key (`ApiKey:Value` in app settings).
 - Returns 401 (Unauthorized) if the header is missing, 403 (Forbidden) if the key is invalid.
 - Protects all `/api/*` routes. MVC routes are unaffected.
 

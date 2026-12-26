@@ -121,7 +121,7 @@ Dependency chain: **Web → Services → Data → Domain**. Web also references 
 - **Assignment docs are gitignored** — `doc/*/` patterns in `.gitignore`. Don't commit PDFs or task docs.
 - **PartitionKey required** — All CosmosDB entities implement `ICosmosEntity` with `Id` and `PartitionKey`. `CosmosRepository<T>` reads the partition key value dynamically from `entity.PartitionKey`.
 - **Blob Storage is conditional** — `AzureBlobService` registered only if `BlobStorage` config exists; otherwise `NoOpBlobService` is used for local dev.
-- **API Key middleware** — validates `X-API-Key` header for `/api/*` routes. Configured via `ApiKey:Keys` in app settings. Skips Swagger routes.
+- **API Key middleware** — validates `X-API-Key` header for `/api/*` routes. Configured via `ApiKey:Value` (environment variable `ApiKey__Value`). Skips Swagger routes.
 - **`appsettings.Development.json` is gitignored** — use user secrets or environment variables for local config.
 - **`appsettings.json` uses JSON console logging** — `IncludeScopes: true` for correlation ID tracing.
 - **`ApplicationUser` is empty** — extends `IdentityUser` with no custom properties.
@@ -146,7 +146,7 @@ Dependency chain: **Web → Services → Data → Domain**. Web also references 
 | `AdminSeed:Email` | `admin@cloudsoft.com` | IdentitySeeder |
 | `BlobStorage__AccountUrl` | *(none)* | AzureBlobService (Managed Identity) |
 | `ConnectionStrings:BlobStorage` | *(none)* | AzureBlobService (connection string) |
-| `ApiKey:Keys` | *(none)* | ApiKeyMiddleware |
+| `ApiKey:Value` | *(none)* | ApiKeyMiddleware |
 
 ## CONSTANTS (Centralized in `CloudSoft.Domain.Constants`)
 

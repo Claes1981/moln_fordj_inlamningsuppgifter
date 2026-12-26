@@ -3,7 +3,8 @@ namespace CloudSoft.Web.Middleware;
 /// <summary>
 /// Middleware that validates an API key passed in the "X-API-Key" header.
 /// Returns 401 (Unauthorized) if missing, 403 (Forbidden) if invalid.
-/// The expected key is read from configuration (ApiKey__Value).
+/// The expected key is read from configuration (ApiKey:Value;
+/// environment variable form: ApiKey__Value).
 /// </summary>
 public class ApiKeyMiddleware
 {
@@ -13,8 +14,7 @@ public class ApiKeyMiddleware
     public ApiKeyMiddleware(RequestDelegate next, IConfiguration configuration)
     {
         _next = next;
-        // Use double-underscore convention for nested config sections via environment variables
-        _apiKey = configuration.GetValue<string>("ApiKey__Value") ?? string.Empty;
+        _apiKey = configuration.GetValue<string>("ApiKey:Value") ?? string.Empty;
     }
 
     public async Task InvokeAsync(HttpContext context)
