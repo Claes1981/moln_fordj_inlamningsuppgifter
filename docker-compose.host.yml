@@ -1,0 +1,16 @@
+# Host-side run only (README Option B: `dotnet run` on the host).
+#
+# Loaded ONLY when passed explicitly:
+#   docker compose -f docker-compose.yml -f docker-compose.host.yml up -d cosmosdb
+#
+# Plain `docker compose up` (Option A) never sees this file, so the full
+# stack is unaffected.
+#
+# Why: the emulator otherwise advertises its container IP (e.g. 172.20.0.2)
+# in account properties, which the host-side SDK cannot reach. The override
+# makes it advertise 127.0.0.1 instead. Inside the compose network (Option A)
+# that would be wrong — the webapp reaches the emulator via `cosmosdb:8081`.
+services:
+  cosmosdb:
+    environment:
+      - AZURE_COSMOS_EMULATOR_IP_ADDRESS_OVERRIDE=127.0.0.1

@@ -78,10 +78,37 @@ account key (see the comment in `docker-compose.yml`).
 
 ### Option B — run the web app directly
 
+Start the Cosmos DB emulator first — `dotnet run` runs only the web app,
+not the database. Use the host override file (`docker-compose.host.yml`)
+so the emulator advertises `127.0.0.1` instead of its container IP, which
+a host-side app cannot reach; the file is only loaded when passed
+explicitly, so Option A is unaffected:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.host.yml up -d cosmosdb
+curl -k -s -o /dev/null -w "%{http_code}\n" https://localhost:8081/_explorer/index.html
+# expect: 200
+```
+
+The emulator takes ~60–90 seconds to start fully, so the first `curl`
+may return `000` (no response yet) even though the container shows
+`Started`. Wait until `docker compose ps` shows `(healthy)` and retry
+the `curl` until it returns `200` before starting the app.
+
+Then build and run the app:
+
 ```bash
 dotnet build src/CloudSoft.Web/CloudSoft.Web.csproj
 dotnet run --project src/CloudSoft.Web/CloudSoft.Web.csproj
 ```
+
+The app listens on port 5222 by default (or whichever port is set in
+`src/CloudSoft.Web/Properties/launchSettings.json`, the `http` launch
+profile).
+Confirm the actual address in the startup log — search for
+`Now listening on:` (a `Microsoft.Hosting.Lifetime` message) rather than
+scanning the whole log; the `https` profile uses `https://localhost:7271`
+(and `http://localhost:5222`).
 
 A Cosmos DB connection string is required in Development
 (`ConnectionStrings:CosmosDb`); the app throws on startup without one.
